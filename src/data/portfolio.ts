@@ -23,7 +23,7 @@ export const profile = {
   availability: 'Open for new projects',
   // TODO: replace with your real email address
   email: 'hello@lester.dev',
-  heroVideo: '/media/hero.mp4',
+  heroVideo: `${import.meta.env.BASE_URL}media/hero.mp4`,
   socials: [
     { label: 'GitHub', href: 'https://github.com/uziresta' },
   ],
