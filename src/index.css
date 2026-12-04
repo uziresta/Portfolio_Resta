@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --color-stage: #000000;
+  --color-raised: #121212;
+  --color-line: #1f1f1f;
+  --color-line-strong: #3b3b3b;
+  --color-ink: #f2f2f2;
+  --color-ink-soft: #b8b8b8;
+  --color-ink-mute: #8f8f8f;
+  --color-signal: #4ade80;
+}
+
+html {
+  background: var(--color-stage);
+  color: var(--color-ink);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--color-line-strong) var(--color-stage);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-stage);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a {
+  text-underline-offset: 0.25em;
+}
+
+/* Endless project strip: the track holds two copies and slides by exactly one. */
+@keyframes reel {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.reel-track {
+  animation: reel 48s linear infinite;
+}
+
+.reel[data-paused="true"] .reel-track,
+.reel:hover .reel-track,
+.reel:focus-within .reel-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reel-track { animation: none; }
+}
